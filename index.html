@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Forge - AI Hiring Agents by BJS Labs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff6b00;
+            --primary-glow: rgba(255, 107, 0, 0.3);
+            --secondary: #00d4ff;
+            --dark: #0a0a0f;
+            --darker: #050508;
+            --card: #12121a;
+            --card-border: #1a1a25;
+            --text: #e0e0e0;
+            --text-muted: #6b7280;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        /* Animated background grid */
+        .bg-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(rgba(255, 107, 0, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 107, 0, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Header */
+        header {
+            padding: 20px 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 15, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--card-border);
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), #ff8c00);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        
+        .logo-text {
+            font-weight: 700;
+            font-size: 1.5em;
+            color: var(--primary);
+        }
+        
+        .logo-sub {
+            font-size: 0.7em;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9em;
+            transition: color 0.2s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+            display: inline-block;
+            cursor: pointer;
+            border: none;
+            font-size: 0.95em;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), #ff8c00);
+            color: white;
+            box-shadow: 0 4px 20px var(--primary-glow);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px var(--primary-glow);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid var(--card-border);
+            color: var(--text);
+        }
+        
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        
+        /* Hero */
+        .hero {
+            padding: 180px 0 100px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            background: var(--card);
+            border: 1px solid var(--card-border);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.85em;
+            margin-bottom: 30px;
+            color: var(--primary);
+        }
+        
+        .hero h1 {
+            font-size: 4em;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, #fff 0%, #999 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--primary), #ff8c00);
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3em;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+        
+        .hero-cta {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 60px;
+        }
+        
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .hero-stat {
+            text-align: center;
+        }
+        
+        .hero-stat-value {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .hero-stat-label {
+            color: var(--text-muted);
+            font-size: 0.9em;
+        }
+        
+        /* Terminal Preview */
+        .terminal-preview {
+            background: var(--darker);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            margin: 60px auto;
+            max-width: 800px;
+            overflow: hidden;
+        }
+        
+        .terminal-header {
+            background: var(--card);
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid var(--card-border);
+        }
+        
+        .terminal-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        
+        .terminal-dot.red { background: #ff5f56; }
+        .terminal-dot.yellow { background: #ffbd2e; }
+        .terminal-dot.green { background: #27ca40; }
+        
+        .terminal-body {
+            padding: 20px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9em;
+            line-height: 1.8;
+        }
+        
+        .terminal-line {
+            margin: 5px 0;
+        }
+        
+        .terminal-prompt {
+            color: var(--success);
+        }
+        
+        .terminal-command {
+            color: var(--secondary);
+        }
+        
+        .terminal-output {
+            color: var(--text-muted);
+        }
+        
+        .terminal-success {
+            color: var(--success);
+        }
+        
+        /* Sections */
+        section {
+            padding: 100px 0;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-label {
+            color: var(--primary);
+            font-size: 0.9em;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+        
+        .section-title {
+            font-size: 2.8em;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 1.1em;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Problem Section */
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+        
+        .problem-card {
+            background: var(--card);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .problem-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+        
+        .problem-icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+        
+        .problem-value {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: #ef4444;
+            margin-bottom: 10px;
+        }
+        
+        .problem-label {
+            color: var(--text-muted);
+        }
+        
+        /* Agents Section */
+        .agents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+        
+        .agent-card {
+            background: var(--card);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 30px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .agent-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .agent-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+        
+        .agent-card:hover::before {
+            opacity: 1;
+        }
+        
+        .agent-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .agent-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), #ff8c00);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+        }
+        
+        .agent-name {
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+        
+        .agent-tag {
+            font-size: 0.75em;
+            padding: 4px 10px;
+            background: rgba(255, 107, 0, 0.1);
+            color: var(--primary);
+            border-radius: 20px;
+            margin-top: 5px;
+            display: inline-block;
+        }
+        
+        .agent-description {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-size: 0.95em;
+        }
+        
+        .agent-features {
+            list-style: none;
+        }
+        
+        .agent-features li {
+            padding: 8px 0;
+            font-size: 0.9em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-muted);
+        }
+        
+        .agent-features li::before {
+            content: '→';
+            color: var(--primary);
+        }
+        
+        .agent-card.featured {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, rgba(255, 107, 0, 0.05), transparent);
+        }
+        
+        .agent-card.featured::before {
+            opacity: 1;
+        }
+        
+        .featured-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--primary);
+            color: white;
+            font-size: 0.7em;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        
+        /* Integration Section */
+        .integration-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .integration-text h3 {
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+        
+        .integration-text p {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+        
+        .integration-features {
+            list-style: none;
+        }
+        
+        .integration-features li {
+            padding: 12px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95em;
+        }
+        
+        .integration-features li .icon {
+            width: 24px;
+            height: 24px;
+            background: rgba(16, 185, 129, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--success);
+            font-size: 0.8em;
+        }
+        
+        .code-block {
+            background: var(--darker);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .code-header {
+            background: var(--card);
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--card-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .code-lang {
+            color: var(--text-muted);
+            font-size: 0.85em;
+        }
+        
+        .code-body {
+            padding: 20px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85em;
+            line-height: 1.7;
+            overflow-x: auto;
+        }
+        
+        .code-keyword { color: #c678dd; }
+        .code-string { color: #98c379; }
+        .code-function { color: #61afef; }
+        .code-comment { color: #5c6370; }
+        .code-property { color: #e06c75; }
+        
+        /* Pricing */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+        
+        .pricing-card {
+            background: var(--card);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .pricing-card.featured {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, rgba(255, 107, 0, 0.08), transparent);
+            transform: scale(1.05);
+        }
+        
+        .pricing-card.featured:hover {
+            transform: scale(1.05) translateY(-5px);
+        }
+        
+        .pricing-name {
+            font-size: 1.3em;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .pricing-description {
+            color: var(--text-muted);
+            font-size: 0.9em;
+            margin-bottom: 25px;
+        }
+        
+        .pricing-price {
+            font-size: 3em;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .pricing-period {
+            color: var(--text-muted);
+            font-size: 0.9em;
+            margin-bottom: 30px;
+        }
+        
+        .pricing-features {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 30px;
+        }
+        
+        .pricing-features li {
+            padding: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9em;
+            border-bottom: 1px solid var(--card-border);
+        }
+        
+        .pricing-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .pricing-features li .check {
+            color: var(--success);
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, rgba(255, 107, 0, 0.1), transparent);
+            border-top: 1px solid var(--card-border);
+            border-bottom: 1px solid var(--card-border);
+        }
+        
+        .cta-content {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .cta-content h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+        
+        .cta-content p {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        
+        /* Footer */
+        footer {
+            padding: 60px 0 30px;
+            border-top: 1px solid var(--card-border);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-brand p {
+            color: var(--text-muted);
+            font-size: 0.9em;
+            margin-top: 15px;
+        }
+        
+        .footer-column h4 {
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            color: var(--text-muted);
+        }
+        
+        .footer-column a {
+            display: block;
+            color: var(--text);
+            text-decoration: none;
+            padding: 8px 0;
+            font-size: 0.9em;
+            transition: color 0.2s;
+        }
+        
+        .footer-column a:hover {
+            color: var(--primary);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid var(--card-border);
+            color: var(--text-muted);
+            font-size: 0.85em;
+        }
+        
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero h1 { font-size: 2.8em; }
+            .hero-stats { grid-template-columns: repeat(2, 1fr); }
+            .problem-grid { grid-template-columns: 1fr; }
+            .pricing-grid { grid-template-columns: 1fr; }
+            .pricing-card.featured { transform: none; }
+            .integration-content { grid-template-columns: 1fr; }
+            .footer-content { grid-template-columns: 1fr 1fr; }
+            .nav-links { display: none; }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 2em; }
+            .hero-stats { grid-template-columns: 1fr 1fr; }
+            .hero-cta { flex-direction: column; }
+            .footer-content { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-grid"></div>
+    
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">🤖</div>
+                    <div>
+                        <div class="logo-text">Agent Forge</div>
+                        <div class="logo-sub">by BJS Labs</div>
+                    </div>
+                </div>
+                <nav class="nav-links">
+                    <a href="#agents">Agents</a>
+                    <a href="#integration">Integration</a>
+                    <a href="#pricing">Pricing</a>
+                    <a href="#" class="btn btn-secondary">Documentation</a>
+                    <a href="#" class="btn btn-primary">Get Started</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <section class="hero">
+        <div class="container">
+            <div class="hero-badge mono">
+                <span style="color: var(--success);">●</span> AGENT_FORGE v1.0 // OPERATIONAL
+            </div>
+            <h1>Deploy <span>AI Hiring Agents</span><br>In Minutes, Not Months</h1>
+            <p class="hero-subtitle">
+                Plug-and-play AI agents that automate your entire recruitment pipeline. 
+                From job posting to onboarding—no ML team required.
+            </p>
+            <div class="hero-cta">
+                <a href="#" class="btn btn-primary">Start Free Trial</a>
+                <a href="#" class="btn btn-secondary">View Documentation →</a>
+            </div>
+            
+            <div class="terminal-preview">
+                <div class="terminal-header">
+                    <span class="terminal-dot red"></span>
+                    <span class="terminal-dot yellow"></span>
+                    <span class="terminal-dot green"></span>
+                </div>
+                <div class="terminal-body">
+                    <div class="terminal-line">
+                        <span class="terminal-prompt">$</span>
+                        <span class="terminal-command"> npm install @agentforge/sdk</span>
+                    </div>
+                    <div class="terminal-line terminal-output">✓ Installed @agentforge/sdk@1.0.0</div>
+                    <div class="terminal-line">
+                        <span class="terminal-prompt">$</span>
+                        <span class="terminal-command"> agentforge deploy --agent=screening</span>
+                    </div>
+                    <div class="terminal-line terminal-output">⚙ Deploying Screening Agent...</div>
+                    <div class="terminal-line terminal-success">✓ Agent deployed! Endpoint: https://api.agentforge.ai/v1/screen</div>
+                    <div class="terminal-line terminal-output">→ Processing 847 applications... <span class="terminal-success">12 qualified candidates found</span></div>
+                </div>
+            </div>
+            
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-value">7</div>
+                    <div class="hero-stat-label">Specialized Agents</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value">90%</div>
+                    <div class="hero-stat-label">Time Saved</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value">&lt;5min</div>
+                    <div class="hero-stat-label">Integration Time</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value">99.9%</div>
+                    <div class="hero-stat-label">Uptime SLA</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="problem">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">The Problem</div>
+                <h2 class="section-title">HR Teams Are Drowning</h2>
+                <p class="section-subtitle">Manual processes are killing productivity and costing you the best candidates.</p>
+            </div>
+            
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <div class="problem-icon">⏱️</div>
+                    <div class="problem-value">23 hrs</div>
+                    <div class="problem-label">Average time to screen 100 resumes manually</div>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">💸</div>
+                    <div class="problem-value">$4,700</div>
+                    <div class="problem-label">Average cost per hire (mostly wasted time)</div>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">🚪</div>
+                    <div class="problem-value">60%</div>
+                    <div class="problem-label">Candidates drop off due to slow response</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="agents" style="background: var(--darker);">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">The Agents</div>
+                <h2 class="section-title">7 Specialized AI Agents</h2>
+                <p class="section-subtitle">Each agent is purpose-built for one stage of the hiring pipeline. Deploy individually or as a complete suite.</p>
+            </div>
+            
+            <div class="agents-grid">
+                <div class="agent-card">
+                    <div class="agent-header">
+                        <div class="agent-icon">📝</div>
+                        <div>
+                            <div class="agent-name">JD Agent</div>
+                            <span class="agent-tag">STAGE 1</span>
+                        </div>
+                    </div>
+                    <p class="agent-description">Generates optimized job descriptions in seconds. SEO-ready for job boards, compliant with labor laws.</p>
+                    <ul class="agent-features">
+                        <li>Industry-specific templates</li>
+                        <li>Salary transparency compliance</li>
+                        <li>Multi-language support</li>
+                    </ul>
+                </div>
+                
+                <div class="agent-card">
+                    <div class="agent-header">
+                        <div class="agent-icon">📢</div>
+                        <div>
+                            <div class="agent-name">Sourcing Agent</div>
+                            <span class="agent-tag">STAGE 2</span>
+                        </div>
+                    </div>
+                    <p class="agent-description">Publishes to LinkedIn, Indeed, ZipRecruiter and 50+ job boards with one API call.</p>
+                    <ul class="agent-features">
+                        <li>One-click multi-posting</li>
+                        <li>Budget optimization</li>
+                        <li>A/B testing built-in</li>
+                    </ul>
+                </div>
+                
+                <div class="agent-card">
+                    <div class="agent-header">
+                        <div class="agent-icon">🔍</div>
+                        <div>
+                            <div class="agent-name">Screening Agent</div>
+                            <span class="agent-tag">STAGE 3</span>
+                        </div>
+                    </div>
+                    <p class="agent-description">Analyzes resumes with AI. Scores, ranks, and surfaces top candidates automatically.</p>
+                    <ul class="agent-features">
+                        <li>Resume parsing + scoring</li>
+                        <li>Red flag detection</li>
+                        <li>Bias-free ranking</li>
+                    </ul>
+                </div>
+                
+                <div class="agent-card">
+                    <div class="agent-header">
+                        <div class="agent-icon">📅</div>
+                        <div>
+                            <div class="agent-name">Scheduling Agent</div>
+                            <span class="agent-tag">STAGE 4</span>
+                        </div>
+                    </div>
+                    <p class="agent-description">Coordinates interviews across time zones. Self-scheduling for candidates, smart rescheduling.</p>
+                    <ul class="agent-features">
+                        <li>Calendar integration</li>
+                        <li>Panel coordination</li>
+                        <li>Automatic reminders</li>
+                    </ul>
+                </div>
+                
+                <div class="agent-card featured">
+                    <span class="featured-badge">CORE IP</span>
+                    <div class="agent-header">
+                        <div class="agent-icon" style="background: linear-gradient(135deg, #ef4444, #dc2626);">🎯</div>
+                        <div>
+                            <div class="agent-name">Interview Agent</div>
+                            <span class="agent-tag" style="background: rgba(239, 68, 68, 0.1); color: #ef4444;">STAGE 5</span>
+                        </div>
+                    </div>
+                    <p class="agent-description">Real-time behavioral analysis during video interviews. Detects deception, stress patterns, and cognitive load.</p>
+                    <ul class="agent-features">
+                        <li>Micro-expression analysis</li>
+                        <li>Voice stress detection</li>
+                        <li>Integrity scoring</li>
+                        <li>Powered by Truth Hire™</li>
+                    </ul>
+                </div>
+                
+                <div class="agent-card">
+                    <div class="agent-header">
+                        <div class="agent-icon">📊</div>
+                        <div>
+                            <div class="agent-name">Evaluation Agent</div>
+                            <span class="agent-tag">STAGE 6</span>
+                        </div>
+                    </div>
+                    <p class="agent-description">Consolidates all interview data into actionable reports. Compares candidates objectively.</p>
+                    <ul class="agent-features">
+                        <li>Unified scorecards</li>
+                        <li>Hiring recommendations</li>
+                        <li>Compliance documentation</li>
+                    </ul>
+                </div>
+                
+                <div class="agent-card">
+                    <div class="agent-header">
+                        <div class="agent-icon">🚀</div>
+                        <div>
+                            <div class="agent-name">Onboarding Agent</div>
+                            <span class="agent-tag">STAGE 7</span>
+                        </div>
+                    </div>
+                    <p class="agent-description">Generates offer letters, handles e-signatures, and automates Day 1 paperwork.</p>
+                    <ul class="agent-features">
+                        <li>Offer letter generation</li>
+                        <li>E-signature integration</li>
+                        <li>I-9, W-4 automation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="integration">
+        <div class="container">
+            <div class="integration-content">
+                <div class="integration-text">
+                    <div class="section-label">Integration</div>
+                    <h3>Deploy in 5 Minutes.<br>Seriously.</h3>
+                    <p>Our REST API and SDKs make integration painless. Works with any ATS, HRIS, or custom system. No ML expertise needed.</p>
+                    
+                    <ul class="integration-features">
+                        <li>
+                            <span class="icon">✓</span>
+                            REST API with OpenAPI spec
+                        </li>
+                        <li>
+                            <span class="icon">✓</span>
+                            SDKs for Node.js, Python, Go
+                        </li>
+                        <li>
+                            <span class="icon">✓</span>
+                            Webhooks for real-time events
+                        </li>
+                        <li>
+                            <span class="icon">✓</span>
+                            Pre-built integrations: Workday, Greenhouse, Lever
+                        </li>
+                        <li>
+                            <span class="icon">✓</span>
+                            White-label ready
+                        </li>
+                    </ul>
+                    
+                    <a href="#" class="btn btn-primary" style="margin-top: 20px;">View API Docs →</a>
+                </div>
+                
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">JavaScript</span>
+                        <span style="color: var(--text-muted); font-size: 0.8em;">example.js</span>
+                    </div>
+                    <div class="code-body">
+<span class="code-keyword">import</span> { AgentForge } <span class="code-keyword">from</span> <span class="code-string">'@agentforge/sdk'</span>;
+
+<span class="code-keyword">const</span> forge = <span class="code-keyword">new</span> <span class="code-function">AgentForge</span>({
+  <span class="code-property">apiKey</span>: process.env.<span class="code-property">AGENTFORGE_KEY</span>
+});
+
+<span class="code-comment">// Screen 500 candidates in seconds</span>
+<span class="code-keyword">const</span> results = <span class="code-keyword">await</span> forge.<span class="code-function">screening</span>.<span class="code-function">analyze</span>({
+  <span class="code-property">jobId</span>: <span class="code-string">'eng-senior-2024'</span>,
+  <span class="code-property">candidates</span>: candidateList,
+  <span class="code-property">criteria</span>: {
+    <span class="code-property">experience</span>: <span class="code-string">'5+ years'</span>,
+    <span class="code-property">skills</span>: [<span class="code-string">'React'</span>, <span class="code-string">'Node.js'</span>]
+  }
+});
+
+<span class="code-comment">// Returns ranked, scored candidates</span>
+console.<span class="code-function">log</span>(results.<span class="code-property">topCandidates</span>);
+<span class="code-comment">// → [{ name: 'Alex Chen', score: 94 }, ...]</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="pricing" style="background: var(--darker);">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Pricing</div>
+                <h2 class="section-title">Simple, Transparent Pricing</h2>
+                <p class="section-subtitle">Pay for what you use. Scale as you grow. No hidden fees.</p>
+            </div>
+            
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-name">Starter</div>
+                    <div class="pricing-description">Perfect for small teams</div>
+                    <div class="pricing-price">$299</div>
+                    <div class="pricing-period">per month</div>
+                    <ul class="pricing-features">
+                        <li><span class="check">✓</span> 3 Agents included</li>
+                        <li><span class="check">✓</span> 100 candidates/month</li>
+                        <li><span class="check">✓</span> API access</li>
+                        <li><span class="check">✓</span> Email support</li>
+                        <li><span class="check">✓</span> Basic analytics</li>
+                    </ul>
+                    <a href="#" class="btn btn-secondary" style="width: 100%;">Get Started</a>
+                </div>
+                
+                <div class="pricing-card featured">
+                    <div class="pricing-name">Professional</div>
+                    <div class="pricing-description">Most popular for growing companies</div>
+                    <div class="pricing-price">$799</div>
+                    <div class="pricing-period">per month</div>
+                    <ul class="pricing-features">
+                        <li><span class="check">✓</span> All 7 Agents</li>
+                        <li><span class="check">✓</span> 500 candidates/month</li>
+                        <li><span class="check">✓</span> Interview Agent included</li>
+                        <li><span class="check">✓</span> Priority support</li>
+                        <li><span class="check">✓</span> Advanced analytics</li>
+                        <li><span class="check">✓</span> Custom integrations</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary" style="width: 100%;">Start Free Trial</a>
+                </div>
+                
+                <div class="pricing-card">
+                    <div class="pricing-name">Enterprise</div>
+                    <div class="pricing-description">For large organizations</div>
+                    <div class="pricing-price">Custom</div>
+                    <div class="pricing-period">contact sales</div>
+                    <ul class="pricing-features">
+                        <li><span class="check">✓</span> Unlimited candidates</li>
+                        <li><span class="check">✓</span> White-label option</li>
+                        <li><span class="check">✓</span> Dedicated success manager</li>
+                        <li><span class="check">✓</span> SLA guarantee</li>
+                        <li><span class="check">✓</span> On-premise deployment</li>
+                        <li><span class="check">✓</span> Custom agent training</li>
+                    </ul>
+                    <a href="#" class="btn btn-secondary" style="width: 100%;">Contact Sales</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Automate Hiring?</h2>
+                <p>Join the companies using Agent Forge to hire smarter, faster, and with more confidence.</p>
+                <div style="display: flex; gap: 15px; justify-content: center;">
+                    <a href="#" class="btn btn-primary">Start Free Trial</a>
+                    <a href="#" class="btn btn-secondary">Schedule Demo</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <div class="logo-icon">🤖</div>
+                        <div>
+                            <div class="logo-text">Agent Forge</div>
+                            <div class="logo-sub">by BJS Labs</div>
+                        </div>
+                    </div>
+                    <p>AI-powered hiring agents that automate recruitment from job posting to onboarding.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Product</h4>
+                    <a href="#">All Agents</a>
+                    <a href="#">Pricing</a>
+                    <a href="#">Integrations</a>
+                    <a href="#">Changelog</a>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Developers</h4>
+                    <a href="#">Documentation</a>
+                    <a href="#">API Reference</a>
+                    <a href="#">SDKs</a>
+                    <a href="#">Status</a>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <a href="#">About BJS Labs</a>
+                    <a href="#">Truth Hire</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Contact</a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2026 BJS Labs. All rights reserved. | <a href="#" style="color: var(--text-muted);">Privacy</a> | <a href="#" style="color: var(--text-muted);">Terms</a></p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
